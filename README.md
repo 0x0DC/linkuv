@@ -1,6 +1,6 @@
 # LinkUV
 
-[**Open LinkUV**](https://0x0dc.github.io/linkuv/) · [Download 0.1.0](https://github.com/0x0DC/linkuv/releases/tag/v0.1.0) · [Source code](https://github.com/0x0DC/linkuv) · [Project page](https://orbitadc.it/progetti/linkuv/) · [UV Suite](https://orbitadc.it/progetti/uv-suite/)
+[**Open LinkUV**](https://0x0dc.github.io/linkuv/) · [Download 0.1.0](https://github.com/0x0DC/linkuv/releases/tag/v0.1.0) · [Source code](https://github.com/0x0DC/linkuv) · [Project overview on Orbita DC](https://orbitadc.it/progetti/uv-suite/#linkuv)
 
 Look inside a web address before sharing it. Select individual campaign fields to leave out of a copy. The original remains editable. LinkUV never visits the address.
 
