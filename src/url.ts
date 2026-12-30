@@ -8,6 +8,16 @@ function decoded(key:string){
   try { return decodeURIComponent(key.replaceAll('+',' ')) }
   catch { return null }
 }
+function looksSensitive(key:string|null){
+  return !!key && (sensitive.test(key)||/^(accesskey|apikey|sessionid|authorization|access_token|x-amz-.+|x-goog-.+)$/i.test(key))
+}
+function fragmentHasCredential(fragment:string) {
+  // Fragments may carry fields even when the query looks ordinary.
+  return fragment.slice(1).split(/[&;?#]/).some(part=>{
+    const separator=part.indexOf('=')
+    return separator>0 && looksSensitive(decoded(part.slice(0,separator)))
+  })
+}
 export type Failure = 'empty'|'long'|'scheme'|'invalid'|'credentials'|'characters'|'limit'
 export type Field = {raw:string, key:string, value:string|null, campaign:boolean}
 export type Result = {error:Failure} | URLData
@@ -35,14 +45,14 @@ export function inspect(source:string):Result{
   const query=q<0?'':head.slice(q+1)
   const pairs=query===''?[]:query.split('&')
   if(pairs.length>maxFields)return {error:'limit'}
-  let signed=false, ambiguous=/[;?]|%(?![\da-f]{2})/i.test(query)
+  let signed=fragmentHasCredential(fragment), ambiguous=/[;?]|%(?![\da-f]{2})/i.test(query)
   const rows=pairs.map(raw=>{
     const separator=raw.indexOf('=')
     const key=separator<0?raw:raw.slice(0,separator)
     const value=separator<0?null:raw.slice(separator+1)
     const label=decoded(key)
     if(!label||/[&=;?%]/.test(label)||invisible.test(label))ambiguous=true
-    if(label && (sensitive.test(label)||/^(accesskey|apikey|sessionid|authorization|access_token|x-amz-.+|x-goog-.+)$/i.test(label)))signed=true
+    if(looksSensitive(label))signed=true
     return {raw,key,value,campaign:fields.some(name=>name===key)&&value!==null}
   })
   return {source,base,fragment,rows,protocol:u.protocol.slice(0,-1),

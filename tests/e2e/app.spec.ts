@@ -85,3 +85,11 @@ test('responsive Italian and English, keyboard, dialogs and accessibility',async
   await expect(page.locator('#'+id)).toBeFocused()
  }
 })
+test('a fragment with a possible credential suppresses sharing and output',async({page})=>{
+ await page.goto('/')
+ await page.locator('#url').fill('https://example.org/?utm_source=demo#access_token=FICTITIOUS')
+ await page.locator('#inspect').click()
+ await expect(page.locator('#output')).not.toContainText('FICTITIOUS')
+ await expect(page.locator('#copy')).toBeDisabled()
+ await expect(page.locator('#rows input')).toHaveCount(0)
+})

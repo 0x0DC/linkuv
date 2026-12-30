@@ -120,7 +120,7 @@ function draw(){
  const parts=[
   [t('Schema','Scheme'),d.protocol],
   ['Host',d.host], [t('Porta','Port'),d.port||'—'],
-  [t('Percorso','Path'),d.path||'—'],[t('Frammento','Fragment'),d.fragment||'—']
+  [t('Percorso','Path'),d.path||'—'],[t('Frammento','Fragment'),d.fragment && d.lock==='signed'?'••••':d.fragment||'—']
  ]
  for(const [key,value] of parts){
   const cell=document.createElement('div')

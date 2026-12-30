@@ -34,3 +34,10 @@ describe('URL inspection',()=>{
   expect(preview(data,new Set([0]))).toBe('https://caffè.example:443/a#foto')
  })
 })
+for(const hash of ['#access_token=DEMO','#x=1&%73ig=DEMO','#/step?token=DEMO']){
+ it('recognizes a credential-like fragment '+hash,()=>{
+  const data=read('https://example.org/?utm_source=demo'+hash)
+  expect(data.lock).toBe('signed')
+  expect(preview(data,new Set([0]))).toBe(data.source)
+ })
+}
