@@ -1,0 +1,62 @@
+[
+  {
+    "input": "https://example.org/cerca?q=luce&utm_source=bollettino#foto",
+    "action": "proponi",
+    "expected": "https://example.org/cerca?q=luce#foto",
+    "why": "Elimina solo utm_source dopo conferma. Conserva ricerca e frammento."
+  },
+  {
+    "input": "https://example.org:8443/catalogo?tag=a&tag=b&utm_source=x&vista=1",
+    "action": "proponi",
+    "expected": "https://example.org:8443/catalogo?tag=a&tag=b&vista=1",
+    "why": "Conserva porta, campi sconosciuti, ordine e duplicati."
+  },
+  {
+    "input": "https://example.org/?utm_source=posta&q=a%2Bb%20c&test=%26%3D#x%2Fy",
+    "action": "proponi",
+    "expected": "https://example.org/?q=a%2Bb%20c&test=%26%3D#x%2Fy",
+    "why": "Non riscrivere gli spazi e non interpretare i separatori codificati."
+  },
+  {
+    "input": "https://example.org/guida?utm_source=doc#fine",
+    "action": "proponi",
+    "expected": "https://example.org/guida#fine",
+    "why": "Rimuovi il punto interrogativo se il parametro era l’unico elemento della query."
+  },
+  {
+    "input": "https://example.org/?ref=capitolo#utm_source=nota",
+    "action": "conserva",
+    "expected": "https://example.org/?ref=capitolo#utm_source=nota",
+    "why": "Non alterare un parametro ambiguo o il contenuto del frammento."
+  },
+  {
+    "input": "https://example.org/documento?utm_source=esempio&signature=DEMO",
+    "action": "conserva",
+    "expected": "https://example.org/documento?utm_source=esempio&signature=DEMO",
+    "why": "Firma simulata. Avverti che modificare l’indirizzo potrebbe invalidarlo."
+  },
+  {
+    "input": "https://example.org/?x=1&x=2&q=uno+due",
+    "action": "conserva",
+    "expected": "https://example.org/?x=1&x=2&q=uno+due",
+    "why": "Nessun parametro selezionato. Nessuna riscrittura."
+  },
+  {
+    "input": "/pagina?utm_source=demo",
+    "action": "fuori-ambito",
+    "expected": null,
+    "why": "Percorso relativo senza indirizzo di base. Non usare la posizione della pagina."
+  },
+  {
+    "input": "mailto:demo@example.org",
+    "action": "fuori-ambito",
+    "expected": null,
+    "why": "Schema diverso da HTTP e HTTPS."
+  },
+  {
+    "input": "https://",
+    "action": "non-valido",
+    "expected": null,
+    "why": "Manca il nome dell’host. Non completarlo automaticamente."
+  }
+]
