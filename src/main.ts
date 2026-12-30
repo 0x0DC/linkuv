@@ -194,6 +194,12 @@ async function copy(){
   el('copied').textContent=t('Testo selezionato. Usa Copia.','Text selected. Use Copy.')
  }
 }
+function suiteLink(name: string) {
+  if (name === 'LinkUV') return name
+  const slug = name === 'TextUV' ? 'textuv-inspector' : name.toLowerCase()
+  return `<a href="https://0x0dc.github.io/${slug}/" target="_blank" rel="noopener noreferrer">${name} <span aria-hidden="true">↗</span></a>`
+}
+
 function open(section:'suite'|'privacy'|'about'|'example'){
  lastButton=el(section)
  const titles={suite:'UV Suite by Orbita DC',privacy:'Privacy',about:t('Come funziona','How it works'),example:t('Scegli un esempio','Choose an example')}
@@ -208,11 +214,11 @@ function open(section:'suite'|'privacy'|'about'|'example'){
    ['FileUV','file',t('Indizi sul formato dei file','File format clues')],
    ['PhotoUV','photo',t('Metadati delle fotografie','Photo metadata')]
   ]
-  line(t('Cinque strumenti indipendenti. I dati restano nell’app che li ha aperti.','Five independent tools. Data stays in the app that opened it.'))
+  line(t('Cinque strumenti indipendenti. I dati restano nell’app che li ha aperti. Gli altri strumenti si aprono online in una nuova scheda.','Five independent tools. Data stays in the app that opened it. Other tools open online in a new tab.'))
   for(const [name,glyph,description] of apps){
    const item=document.createElement('div')
    item.className='app '+name
-   item.innerHTML=icon(glyph,22)+'<div><strong>'+name+'</strong>'+(name==='LinkUV'?'<em>'+t('In uso','In use')+'</em>':'')+'<small>'+description+'</small></div>'
+   item.innerHTML=icon(glyph,22)+'<div><strong>'+suiteLink(name)+'</strong>'+(name==='LinkUV'?'<em>'+t('In uso','In use')+'</em>':'')+'<small>'+description+'</small></div>'
    dialog.append(item)
   }
  }else if(section==='example'){

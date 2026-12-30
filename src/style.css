@@ -81,6 +81,8 @@ dialog p{margin:12px 0 16px;font-size:.955rem;color:#c7cbd9;overflow-wrap:anywhe
 dialog .bar button{min-height:44px;width:44px;background:#242630}
 .demo{width:100%;justify-content:flex-start;padding:15px;border-color:var(--line);margin-top:10px;text-align:left}
 .app{padding:12px 6px;gap:17px;border-top:1px solid var(--line)}
+.app a{color:var(--accent);text-underline-offset:3px;display:inline-block;min-height:24px}
+.app a:hover{text-decoration-thickness:2px}
 .app svg{color:var(--tint)}
 .TextUV{--tint:#b79aff}.TabUV{--tint:#52d9ef}.LinkUV{--tint:var(--accent);background:#193329;border:1px solid #367254;border-radius:10px}.FileUV{--tint:#ffa36b}.PhotoUV{--tint:#ffda63}
 em{font-size:.82rem;margin-left:10px;color:var(--accent);font-style:normal}

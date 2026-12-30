@@ -23,6 +23,13 @@ test('select a single occurrence offline, restore and reset without sending any 
  await expect(page.locator('#copytext')).toHaveText(expected)
  await page.locator('#suite').click()
  await expect(page.locator('.app')).toHaveCount(5)
+ const links = page.locator('dialog a')
+ await expect(links).toHaveCount(4)
+ for (const slug of ['textuv-inspector', 'tabuv', 'fileuv', 'photouv']) {
+   const link = page.locator(`dialog a[href="https://0x0dc.github.io/${slug}/"]`)
+   await expect(link).toHaveAttribute('target', '_blank')
+   await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+ }
  await page.keyboard.press('Escape')
  await expect(page.locator('#suite')).toBeFocused()
  await page.locator('#undo').click()

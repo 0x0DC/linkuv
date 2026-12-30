@@ -1,5 +1,7 @@
 # LinkUV
 
+[**Open LinkUV**](https://0x0dc.github.io/linkuv/) · [Download 0.1.0](https://github.com/0x0DC/linkuv/releases/tag/v0.1.0) · [Source code](https://github.com/0x0DC/linkuv) · [Project page](https://orbitadc.it/progetti/linkuv/) · [UV Suite](https://orbitadc.it/progetti/uv-suite/)
+
 Look inside a web address before sharing it. Select individual campaign fields to leave out of a copy. The original remains editable. LinkUV never visits the address.
 
 ![LinkUV showing a search, its campaign parameters and a copy preview](docs/preview.png)
@@ -39,4 +41,4 @@ Ambiguous queries and suspected signed addresses cannot be edited. The signature
 
 [TextUV](https://github.com/0x0DC/textuv-inspector) · [TabUV](https://github.com/0x0DC/tabuv) · [LinkUV](https://github.com/0x0DC/linkuv) · [FileUV](https://github.com/0x0DC/fileuv) · [PhotoUV](https://github.com/0x0DC/photouv)
 
-Some repositories require access during preview. Each tool works independently. [Privacy](PRIVACY.md) · [MIT license](LICENSE)
+The UV Suite menu opens the other apps in new tabs without passing your input or results. Each tool works independently. [Privacy](PRIVACY.md) · [MIT license](LICENSE)
